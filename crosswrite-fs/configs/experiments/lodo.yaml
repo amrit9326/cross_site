@@ -1,0 +1,28 @@
+# Leave-one-dataset-out (spec P2, the PRINCIPAL protocol). Needs >=2 real
+# datasets with bytes present. Attach/download IAM + Firemaker first.
+name: lodo_iam_firemaker
+protocol: lodo
+datasets: [iam, firemaker]
+seeds: [42]
+n_outer_folds: 5
+n_inner_folds: 3
+max_writers: 80            # bound the first real run; raise/remove later
+max_samples_per_writer: null
+
+pairing:
+  max_genuine_per_writer: 20
+  max_impostor_per_writer: 40
+  hard_impostor_fraction: 0.5
+  seed: 42
+
+selector:
+  name: nirfs
+  subset_size: 15
+  bootstrap_rounds: 25
+  selection_frequency_threshold: 0.6
+
+model:
+  name: logreg
+  calibration: isotonic
+
+fmr_operating_points: [0.01, 0.001]

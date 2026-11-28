@@ -1,0 +1,12 @@
+# data + artifacts are generated; raw data is immutable/external
+data/
+artifacts/
+*.parquet
+*.sample.csv
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/

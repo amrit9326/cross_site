@@ -1,0 +1,27 @@
+# Smoke experiment (spec section 8): fast correctness check, not paper claims.
+name: smoke
+protocol: within_dataset
+datasets: [synthetic]      # runs with ZERO downloaded data
+seeds: [42]
+n_outer_folds: 3
+n_inner_folds: 2
+max_writers: null
+max_samples_per_writer: null
+
+pairing:
+  max_genuine_per_writer: 12
+  max_impostor_per_writer: 24
+  hard_impostor_fraction: 0.5
+  seed: 42
+
+selector:
+  name: nirfs
+  subset_size: 15
+  bootstrap_rounds: 15
+  selection_frequency_threshold: 0.5
+
+model:
+  name: logreg
+  calibration: isotonic
+
+fmr_operating_points: [0.01, 0.001]

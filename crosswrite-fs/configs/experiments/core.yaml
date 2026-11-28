@@ -1,0 +1,27 @@
+# Core experiment on IAM (spec section 8). Attach the IAM dataset on Kaggle.
+name: core_iam
+protocol: within_dataset     # switch to "lodo" once a 2nd adapter is added
+datasets: [iam]
+seeds: [42]
+n_outer_folds: 5
+n_inner_folds: 3
+max_writers: 60              # cap for a first bounded Kaggle run; raise/remove later
+max_samples_per_writer: null
+
+pairing:
+  max_genuine_per_writer: 20
+  max_impostor_per_writer: 40
+  hard_impostor_fraction: 0.5
+  seed: 42
+
+selector:
+  name: nirfs
+  subset_size: 15
+  bootstrap_rounds: 25
+  selection_frequency_threshold: 0.6
+
+model:
+  name: logreg               # logreg | svm_rbf | rf | gbm | cnn_embed
+  calibration: isotonic
+
+fmr_operating_points: [0.01, 0.001]

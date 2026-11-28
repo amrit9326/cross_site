@@ -1,0 +1,32 @@
+[project]
+name = "crosswrite-fs"
+version = "0.1.0"
+description = "Nuisance-Invariant Relational Feature Selection for Cross-Dataset Writer Verification"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "scipy",
+    "pandas",
+    "scikit-learn",
+    "scikit-image",
+    "opencv-python-headless",
+    "PyWavelets",
+    "pyarrow",
+    "PyYAML",
+    "torch",
+    "torchvision",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
